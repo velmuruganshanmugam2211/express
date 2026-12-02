@@ -9,14 +9,16 @@ import mongoose from "mongoose";
 import { User } from "../src/Mongoose/Schema/user.mjs";
 import { comparePassword } from "./utils/helper.mjs";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20"
-import "dotenv/config";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(cookieParser("Node js"));
 
 mongoose
-  .connect("mongodb://localhost/express")
+  .connect("mongodb://localhost/game")
   .then(() => console.log("DB Connected"))
   .catch((err) => console.log(`Error : ${err}`));
 
